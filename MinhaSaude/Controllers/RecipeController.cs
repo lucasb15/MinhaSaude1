@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MinhaSaude.DTOs;
 using System.Diagnostics.CodeAnalysis;
 
 namespace MinhaSaude.Controllers;
@@ -9,7 +10,7 @@ namespace MinhaSaude.Controllers;
 [ExcludeFromCodeCoverage] // Exclui a classe da cobertura de código
 [ApiExplorerSettings(GroupName = "V1")] // Define o grupo de versão da API
 public class RecipeController : ControllerBase
-{
+{/*
     public List<RecipeDTO> Recipes = new List<RecipeDTO>
     {
         new RecipeDTO
@@ -112,18 +113,24 @@ public class RecipeController : ControllerBase
         Recipes.Remove(recipe);
         return NoContent();
     }
-    #endregion
+    #endregion*/
+}
 
-    public class RecipeDTO
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public ICollection<IngredientDTO> Ingredients { get; set; }
-    }
+public class RecipeDTO
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public ICollection<IngredientDTO> Ingredients { get; set; }
+}
 
-    public class IngredientDTO
-    {
-        public int IdFood { get; set; }
-        public int IdRecipe { get; set; }
-    }
+public class IngredientDTO
+{
+    public int IdFood { get; set; }
+    public int IdRecipe { get; set; }
+}
+
+// Ainda não implementado no controller
+public class NutritionFactsRecipes : NutritionFactsDTO
+{
+    public int IdRecipe { get; set; }
 }

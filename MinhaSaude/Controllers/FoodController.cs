@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MinhaSaude.DTOs;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using static MinhaSaude.Controllers.RecipeController;
@@ -11,7 +12,7 @@ namespace MinhaSaude.Controllers;
 [ExcludeFromCodeCoverage] // Exclui a classe da cobertura de código
 [ApiExplorerSettings(GroupName = "V1")] // Define o grupo de versão da API
 public class FoodController : ControllerBase // Corrigido: Removido parênteses extras na declaração da classe
-{
+{/*
     // public static readonly ILogger _ilogger = Log.Logger.ForContext<FoodController>();
     // Logger (comentado para evitar erros como o Serilog não está configurado)
 
@@ -92,13 +93,24 @@ public class FoodController : ControllerBase // Corrigido: Removido parênteses 
         Foods.Remove(food);
         return NoContent(); // Retorna 204 indicando que a operação foi bem-sucedida, mas não há conteúdo para retornar
     }
-    #endregion
+    #endregion*/
+}
 
-    // DTO (Data Transfer Object) para representar os dados de alimentos
-    public class FoodDTO
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public ICollection<RecipeDTO> Recipes { get; set; }
-    }
+// DTO (Data Transfer Object) para representar os dados de alimentos
+public class FoodDTO
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public ICollection<RecipeDTO> Recipes { get; set; }
+}
+
+// Ainda não implementado no controlador, mas a estrutura está aqui para futuras funcionalidades
+/// <summary>
+/// Represents the nutritional facts associated with a specific food item.
+/// </summary>
+/// <remarks>This class extends <see cref="NutritionFactsDTO"/> to include additional information specific to a
+/// food item, such as its unique identifier.</remarks>
+public class NutritionFactsFoods : NutritionFactsDTO
+{
+    public int IdFood { get; set; }
 }
